@@ -1,0 +1,355 @@
+/* ==========================================================================
+   HNS Magazine — Herding Nomad Studios BonBon Stylesheet (Chromium 108-safe)
+   High-contrast print feature layout with drop caps and pull quotes.
+   Uses BonBon's bundled offline Libre Franklin for UI kickers & captions.
+   ========================================================================== */
+
+@import url("fonts/libre-franklin.css");
+
+:root {
+    --bg: #ffffff;
+    --fg: #141414;
+    --muted: #5c5c5c;
+    --rule: #d9d9d9;
+    --rule-strong: #141414;
+    --link: #ac0202;
+    --link-visited: #6e0202;
+    --accent: #ac0202;
+    --surface: #f5f5f5;
+
+    --font-body: Georgia, "Times New Roman", Times, serif;
+    --font-head: "Didot", "Bodoni MT", "Playfair Display", Georgia, serif;
+    --font-ui: "Libre Franklin", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    --font-code: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --bg: #111214;
+        --fg: #ededed;
+        --muted: #9a9ca2;
+        --rule: #2d2f36;
+        --rule-strong: #ededed;
+        --link: #ac0202;
+        --link-visited: #821414;
+        --accent: #ac0202;
+        --surface: #1b1d22;
+        color-scheme: dark;
+    }
+}
+
+:root[data-theme="dark"] {
+    --bg: #111214;
+    --fg: #ededed;
+    --muted: #9a9ca2;
+    --rule: #2d2f36;
+    --rule-strong: #ededed;
+    --link: #ac0202;
+    --link-visited: #821414;
+    --accent: #ac0202;
+    --surface: #1b1d22;
+    color-scheme: dark;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 19px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+}
+
+.page {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 2.5rem 24px 5.5rem;
+}
+
+/* Feature Masthead Headline */
+h1 {
+    font-family: var(--font-head);
+    font-size: 2.9rem;
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin: 0 0 1.75rem;
+    padding: 1.1rem 0 1.25rem;
+    border-top: 4px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule-strong);
+    clear: both;
+}
+
+/* Drop Cap on Opening Lead Paragraph */
+.page h1+p::first-letter {
+    float: left;
+    font-family: var(--font-head);
+    font-size: 3.9rem;
+    line-height: 0.82;
+    font-weight: 700;
+    color: var(--accent);
+    padding: 0.12rem 0.65rem 0 0;
+}
+
+/* Section / Day Kickers */
+h2 {
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    margin: 3rem 0 1rem;
+    padding-top: 0.75rem;
+    border-top: 2px solid var(--rule-strong);
+    clear: both;
+}
+
+/* Article / Post Subheads */
+h3 {
+    font-family: var(--font-head);
+    font-size: 1.85rem;
+    font-weight: 700;
+    line-height: 1.18;
+    margin: 1.75rem 0 0.75rem;
+    clear: both;
+}
+
+h4,
+h5,
+h6 {
+    font-family: var(--font-ui);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.95rem;
+    margin: 1.6rem 0 0.5rem;
+    clear: both;
+}
+
+p {
+    margin: 0 0 1.25rem;
+}
+
+/* Links */
+.divPage a {
+    color: var(--link);
+    text-decoration: none;
+    border-bottom: 1px solid var(--link);
+}
+
+.divPage a:visited {
+    color: var(--link-visited);
+    border-bottom-color: var(--link-visited);
+}
+
+.divPage a:hover {
+    border-bottom-width: 2px;
+}
+
+.divPage h1 a,
+.divPage h2 a,
+.divPage h3 a,
+.divPage h4 a {
+    color: inherit;
+    border-bottom: none;
+}
+
+.divPage h1 a:hover,
+.divPage h2 a:hover,
+.divPage h3 a:hover,
+.divPage h4 a:hover {
+    color: var(--accent);
+}
+
+.divPage a[title="Direct link to this item."] {
+    color: var(--muted);
+    border-bottom: none;
+    font-family: var(--font-ui);
+    font-size: 0.75em;
+    padding-left: 0.3em;
+    opacity: 0.75;
+}
+
+.divPage a[title="Direct link to this item."]:hover {
+    color: var(--accent);
+    opacity: 1;
+}
+
+/* Images — Full-bleed print feature framing (scoped to .divPage) */
+
+/* Captioned standalone images: BonBon renders these as .divInlineImage > center > img.imgInline */
+.divPage .divInlineImage {
+    display: block;
+    width: 100%;
+    margin: 2.25rem 0;
+    padding: 0 0 0.75rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    line-height: 1.45;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+    text-align: left;
+    clear: both;
+}
+
+.divPage .divInlineImage center {
+    margin: 0;
+}
+
+/* Uncaptioned standalone or linked images */
+.divPage img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 2rem auto;
+    padding: 0;
+    border: 0;
+}
+
+/* Prevent double-bordering when img is inside BonBon's .divInlineImage */
+.divPage .divInlineImage .imgInline {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 0 0 0.65rem 0;
+    padding: 0;
+    border: 0;
+}
+
+/* Lead / right-margin floated images (BonBon adds .imgRightMargin) */
+.divPage img.imgRightMargin,
+.divPage p>img:first-child:not(:only-child) {
+    float: right;
+    width: auto;
+    max-width: 40%;
+    margin: 0.25rem 0 1rem 1.5rem;
+    border: 0;
+}
+
+.divPage a:has(> img) {
+    border-bottom: none;
+}
+
+/* Magazine Pull Quotes */
+blockquote {
+    margin: 2.5rem auto;
+    padding: 1.35rem 0.5rem;
+    max-width: 36rem;
+    border-top: 3px solid var(--accent);
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--font-head);
+    font-size: 1.45rem;
+    font-style: italic;
+    line-height: 1.35;
+    text-align: center;
+    color: var(--fg);
+    clear: both;
+}
+
+blockquote p:last-child {
+    margin-bottom: 0;
+}
+
+/* Lists */
+ul,
+ol {
+    margin: 0 0 1.35rem;
+    padding-left: 1.5rem;
+}
+
+li {
+    margin-bottom: 0.45rem;
+}
+
+li > p {
+    margin-bottom: 0.5rem;
+}
+
+li::marker {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+/* Code */
+code {
+    font-family: var(--font-code);
+    font-size: 0.82em;
+    background: var(--surface);
+    padding: 0.15em 0.35em;
+}
+
+pre {
+    background: var(--surface);
+    border-left: 3px solid var(--rule-strong);
+    padding: 1rem 1.25rem;
+    overflow-x: auto;
+    margin: 1.75rem 0;
+    line-height: 1.5;
+    clear: both;
+}
+
+pre code {
+    background: none;
+    padding: 0;
+    font-size: 0.82em;
+}
+
+/* Dividers & Tables */
+hr {
+    border: 0;
+    height: 1px;
+    background: var(--rule);
+    margin: 2.75rem auto;
+    width: 35%;
+    clear: both;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 2rem 0;
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+    clear: both;
+}
+
+th,
+td {
+    padding: 0.7rem 0.65rem;
+    border-bottom: 1px solid var(--rule);
+    text-align: left;
+}
+
+th {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border-top: 2px solid var(--rule-strong);
+    border-bottom: 2px solid var(--rule-strong);
+}
+
+@media (max-width: 640px) {
+    h1 {
+        font-size: 2.15rem;
+    }
+
+    .divPage img.imgRightMargin,
+    .divPage p>img:first-child:not(:only-child) {
+        float: none;
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        margin: 1.5rem 0;
+    }
+}

@@ -1,0 +1,9 @@
+# Local preview & testing tools (keep local, don't publish to GitHub)
+samples/
+bonbon-fonts-preview.html
+bonbon-style-showcase.md
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini

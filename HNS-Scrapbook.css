@@ -1,0 +1,531 @@
+/* ==========================================================================
+   HNS Scrapbook — Herding Nomad Studios BonBon Stylesheet (Chromium 108-safe)
+   Warm light-mode scrapbook reading view with 3D taped Polaroid prints
+   and die-cut margin stickers.
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&display=swap");
+
+:root {
+    --bg: #efe9dc;
+    --fg: #2b2723;
+    --muted: #6c655b;
+    --rule: #d5cbb8;
+    --link: #b44736;
+    --link-visited: #7a3e34;
+    --accent: #b44736;
+    --surface: #e6decd;
+    --photo-paper: #fcfaf5;
+    --photo-paper-hi: #ffffff;
+    --photo-paper-lo: #eee8dc;
+    --photo-border: #d7cfc0;
+    --photo-shadow-tight: rgba(32, 24, 15, 0.22);
+    --photo-shadow-mid: rgba(32, 24, 15, 0.16);
+    --photo-shadow-deep: rgba(32, 24, 15, 0.22);
+
+    --font-body: "Charter", "Bitstream Charter", Georgia, serif;
+    --font-head: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-caption: "Caveat", "Segoe Print", "Bradley Hand", Georgia, cursive;
+    --font-code: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+    color-scheme: light;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg);
+    /* Pronounced warm scrapbook cardstock: tactile SVG fiber grain + subtle woven linen + soft desk vignette */
+    background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 251, 242, 0.6) 0%, rgba(239, 233, 220, 0) 62%),
+        radial-gradient(ellipse at 50% 100%, rgba(145, 124, 94, 0.24) 0%, rgba(239, 233, 220, 0) 72%),
+        repeating-linear-gradient(
+            0deg,
+            rgba(110, 90, 64, 0.045) 0px,
+            rgba(110, 90, 64, 0.045) 1px,
+            transparent 1px,
+            transparent 24px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            rgba(110, 90, 64, 0.038) 0px,
+            rgba(110, 90, 64, 0.038) 1px,
+            transparent 1px,
+            transparent 24px
+        ),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0.9 0 0 0 0  0 0.82 0 0 0  0 0 0.68 0 0  0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23paper)'/%3E%3C/svg%3E");
+    background-attachment: fixed;
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.68;
+    -webkit-font-smoothing: antialiased;
+}
+
+.page {
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: 2.5rem 20px 5rem;
+}
+
+/* Headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-head);
+    color: var(--fg);
+    line-height: 1.25;
+    clear: both;
+}
+
+h1 {
+    font-size: 2.1rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 0 0 1.4rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px dashed var(--rule);
+}
+
+/* Blog day headers */
+h2 {
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin: 2.75rem 0 0.9rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--rule);
+}
+
+/* Blog post titles */
+h3 {
+    font-size: 1.45rem;
+    font-weight: 700;
+    margin: 1.8rem 0 0.65rem;
+}
+
+h4 {
+    font-size: 1.1rem;
+    margin: 1.5rem 0 0.5rem;
+}
+
+p {
+    margin: 0 0 1.2rem;
+}
+
+/* Links */
+.divPage a {
+    color: var(--link);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.divPage a:visited {
+    color: var(--link-visited);
+}
+
+.divPage a:hover {
+    text-decoration-thickness: 2px;
+}
+
+.divPage h1 a,
+.divPage h2 a,
+.divPage h3 a,
+.divPage h4 a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.divPage h1 a:hover,
+.divPage h2 a:hover,
+.divPage h3 a:hover,
+.divPage h4 a:hover {
+    color: var(--accent);
+}
+
+.divPage a[title="Direct link to this item."] {
+    color: var(--muted);
+    text-decoration: none;
+    font-family: var(--font-head);
+    font-size: 0.78em;
+    padding-left: 0.3em;
+    opacity: 0.75;
+}
+
+.divPage a[title="Direct link to this item."]:hover {
+    opacity: 1;
+}
+
+/* Images — Instant-film Polaroid prints (scoped to .divPage so browser chrome stays untouched) */
+
+/* Captioned standalone images: BonBon renders these as .divInlineImage > center > img.imgInline */
+.divPage .divInlineImage {
+    position: relative;
+    display: block;
+    width: fit-content;
+    max-width: 86%;
+    margin: 2.75rem auto;
+    padding: 14px 14px 20px 14px;
+    background: linear-gradient(155deg, var(--photo-paper-hi) 0%, var(--photo-paper) 55%, var(--photo-paper-lo) 100%);
+    border: 1px solid var(--photo-border);
+    border-radius: 3px;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 1px 0 0 rgba(255, 255, 255, 0.8),
+        inset 0 -3px 4px rgba(55, 44, 30, 0.14),
+        inset -2px 0 3px rgba(55, 44, 30, 0.08),
+        0 1px 2px var(--photo-shadow-tight),
+        0 6px 12px var(--photo-shadow-mid),
+        0 18px 30px -6px var(--photo-shadow-deep);
+    font-family: var(--font-caption);
+    font-size: 1.35rem;
+    font-weight: 500;
+    line-height: 1.25;
+    color: #3d3832;
+    text-align: center;
+    transform: rotate(-1.3deg);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    clear: both;
+}
+
+/* Translucent masking tape strips holding down the top corners */
+.divPage .divInlineImage::before,
+.divPage .divInlineImage::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    top: -11px;
+    width: 78px;
+    height: 24px;
+    pointer-events: none;
+    background: linear-gradient(
+        90deg,
+        rgba(244, 236, 212, 0.55) 0%,
+        rgba(246, 239, 217, 0.78) 18%,
+        rgba(255, 251, 240, 0.84) 50%,
+        rgba(242, 233, 206, 0.76) 82%,
+        rgba(240, 230, 202, 0.52) 100%
+    );
+    border-top: 1px solid rgba(255, 255, 255, 0.65);
+    border-bottom: 1px solid rgba(130, 114, 86, 0.2);
+    border-left: 1px dashed rgba(155, 138, 108, 0.35);
+    border-right: 1px dashed rgba(155, 138, 108, 0.35);
+    box-shadow: 0 2px 4px rgba(45, 35, 20, 0.14);
+}
+
+.divPage .divInlineImage::before {
+    left: -18px;
+    transform: rotate(-30deg);
+}
+
+.divPage .divInlineImage::after {
+    right: -18px;
+    transform: rotate(28deg);
+}
+
+.divPage .divInlineImage:nth-of-type(even) {
+    transform: rotate(1.1deg);
+}
+
+.divPage .divInlineImage:hover {
+    transform: rotate(0deg) translateY(-3px) scale(1.012);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 1px 0 0 rgba(255, 255, 255, 0.8),
+        inset 0 -3px 4px rgba(55, 44, 30, 0.14),
+        inset -2px 0 3px rgba(55, 44, 30, 0.08),
+        0 2px 4px var(--photo-shadow-tight),
+        0 12px 22px var(--photo-shadow-mid),
+        0 24px 38px -8px var(--photo-shadow-deep);
+}
+
+/* Recessed beveled inner window around the Polaroid photo */
+.divPage .divInlineImage center {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    margin: 0 auto 12px;
+    line-height: 0;
+    padding: 1px;
+    background: rgba(38, 30, 20, 0.2);
+    border-top: 2px solid rgba(55, 44, 30, 0.34);
+    border-left: 2px solid rgba(55, 44, 30, 0.26);
+    border-right: 2px solid rgba(255, 255, 255, 0.92);
+    border-bottom: 2px solid rgba(255, 255, 255, 0.96);
+    border-radius: 1px;
+}
+
+/* Inner lip shadow cast onto the edges of the photograph so it looks sunk into the mat */
+.divPage .divInlineImage center::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    box-shadow:
+        inset 0 2px 5px rgba(20, 15, 10, 0.34),
+        inset 2px 0 4px rgba(20, 15, 10, 0.22),
+        inset -1px -1px 2px rgba(255, 255, 255, 0.14);
+}
+
+/* Uncaptioned standalone image wrapper (BonBon adds .pImageOnly) — centered tape strip at top */
+.divPage .pImageOnly {
+    position: relative;
+    width: fit-content;
+    max-width: 86%;
+    margin: 2.75rem auto;
+}
+
+.divPage .pImageOnly::before {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    top: -12px;
+    left: 50%;
+    width: 96px;
+    height: 26px;
+    pointer-events: none;
+    background: linear-gradient(
+        90deg,
+        rgba(244, 236, 212, 0.55) 0%,
+        rgba(246, 239, 217, 0.78) 18%,
+        rgba(255, 251, 240, 0.84) 50%,
+        rgba(242, 233, 206, 0.76) 82%,
+        rgba(240, 230, 202, 0.52) 100%
+    );
+    border-top: 1px solid rgba(255, 255, 255, 0.65);
+    border-bottom: 1px solid rgba(130, 114, 86, 0.2);
+    border-left: 1px dashed rgba(155, 138, 108, 0.35);
+    border-right: 1px dashed rgba(155, 138, 108, 0.35);
+    box-shadow: 0 2px 4px rgba(45, 35, 20, 0.14);
+    transform: translateX(-50%) rotate(-2deg);
+}
+
+.divPage .pImageOnly > img {
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+/* Uncaptioned standalone or linked images inside .divPage */
+.divPage img {
+    display: block;
+    max-width: 86%;
+    height: auto;
+    margin: 2.5rem auto;
+    padding: 14px 14px 52px 14px;
+    background: linear-gradient(155deg, var(--photo-paper-hi) 0%, var(--photo-paper) 55%, var(--photo-paper-lo) 100%);
+    border: 1px solid var(--photo-border);
+    border-radius: 3px;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 1px 0 0 rgba(255, 255, 255, 0.8),
+        inset 0 -3px 4px rgba(55, 44, 30, 0.15),
+        inset -2px 0 3px rgba(55, 44, 30, 0.09),
+        0 1px 2px var(--photo-shadow-tight),
+        0 6px 12px var(--photo-shadow-mid),
+        0 18px 30px -6px var(--photo-shadow-deep);
+    transform: rotate(-1.3deg);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    box-sizing: border-box;
+}
+
+.divPage .pImageOnly:nth-of-type(even) > img {
+    transform: rotate(1.1deg);
+}
+
+.divPage img:hover {
+    transform: rotate(0deg) translateY(-3px) scale(1.012);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 1px 0 0 rgba(255, 255, 255, 0.8),
+        inset 0 -3px 4px rgba(55, 44, 30, 0.15),
+        inset -2px 0 3px rgba(55, 44, 30, 0.09),
+        0 2px 4px var(--photo-shadow-tight),
+        0 12px 22px var(--photo-shadow-mid),
+        0 24px 38px -8px var(--photo-shadow-deep);
+}
+
+/* Recessed photo inside BonBon's .divInlineImage (prevents double-framing) */
+.divPage .divInlineImage .imgInline {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    transform: none;
+    transition: none;
+}
+
+.divPage .divInlineImage .imgInline:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+/* Lead / right-margin floated images — high-contrast die-cut scrapbook sticker look */
+.divPage img.imgRightMargin,
+.divPage p > img:first-child:not(:only-child) {
+    float: right;
+    max-width: 38%;
+    margin: 0.2rem 0 1rem 1.5rem;
+    padding: 1px;
+    background: rgba(35, 28, 20, 0.24);
+    border: 8px solid #ffffff;
+    border-radius: 14px;
+    box-shadow:
+        0 0 0 1px rgba(40, 32, 22, 0.28),
+        0 4px 8px rgba(32, 24, 15, 0.26),
+        0 12px 22px -4px rgba(32, 24, 15, 0.28);
+    transform: rotate(2.6deg);
+    filter: saturate(1.06) contrast(1.03);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.divPage img.imgRightMargin:hover,
+.divPage p > img:first-child:not(:only-child):hover {
+    transform: rotate(0.5deg) translateY(-3px) scale(1.03);
+    box-shadow:
+        0 0 0 1px rgba(40, 32, 22, 0.28),
+        0 7px 14px rgba(32, 24, 15, 0.28),
+        0 18px 28px -6px rgba(32, 24, 15, 0.32);
+}
+
+/* Remove link underline under linked photos */
+.divPage a:has(> img) {
+    text-decoration: none;
+    border-bottom: none;
+}
+
+/* Quotes */
+blockquote {
+    margin: 1.75rem 0;
+    padding: 0.9rem 1.25rem;
+    background: var(--surface);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 4px 4px 0;
+    color: var(--fg);
+    font-style: italic;
+    clear: both;
+}
+
+blockquote p:last-child {
+    margin-bottom: 0;
+}
+
+/* Lists */
+ul,
+ol {
+    margin: 0 0 1.25rem;
+    padding-left: 1.6rem;
+}
+
+li {
+    margin-bottom: 0.4rem;
+}
+
+/* Code */
+code {
+    font-family: var(--font-code);
+    font-size: 0.86em;
+    background: var(--surface);
+    padding: 0.15em 0.4em;
+    border-radius: 3px;
+}
+
+pre {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 1rem 1.15rem;
+    overflow-x: auto;
+    margin: 1.5rem 0;
+    line-height: 1.5;
+    clear: both;
+}
+
+pre code {
+    background: none;
+    padding: 0;
+    border-radius: 0;
+    font-size: 0.85em;
+}
+
+/* Dividers & Tables */
+hr {
+    border: 0;
+    border-top: 1px dashed var(--rule);
+    margin: 2.5rem 0;
+    clear: both;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.75rem 0;
+    font-family: var(--font-head);
+    font-size: 0.92rem;
+    clear: both;
+}
+
+th,
+td {
+    padding: 0.65rem 0.75rem;
+    border-bottom: 1px solid var(--rule);
+    text-align: left;
+}
+
+th {
+    font-weight: 700;
+    border-bottom: 2px solid var(--fg);
+}
+
+@media (max-width: 600px) {
+    .divPage .divInlineImage,
+    .divPage .pImageOnly,
+    .divPage img {
+        max-width: 96%;
+    }
+
+    .divPage img {
+        padding: 8px 8px 36px 8px;
+    }
+
+    .divPage .divInlineImage .imgInline {
+        max-width: 100%;
+        padding: 0;
+    }
+
+    .divPage img.imgRightMargin,
+    .divPage p > img:first-child:not(:only-child) {
+        float: none;
+        display: block;
+        max-width: 84%;
+        margin: 1.5rem auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .divPage .divInlineImage,
+    .divPage img,
+    .divPage img.imgRightMargin,
+    .divPage p > img:first-child:not(:only-child) {
+        transition: none;
+    }
+
+    .divPage .divInlineImage:hover,
+    .divPage img:hover,
+    .divPage img.imgRightMargin:hover,
+    .divPage p > img:first-child:not(:only-child):hover {
+        transform: none;
+    }
+}

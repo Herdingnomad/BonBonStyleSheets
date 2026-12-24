@@ -1,0 +1,340 @@
+/* ==========================================================================
+   HNS Field Notes — Herding Nomad Studios BonBon Stylesheet (Chromium 108-safe)
+   Quiet long-form literary journal with warm paper, forest green, and gold.
+   Uses BonBon's bundled offline EB Garamond font.
+   ========================================================================== */
+
+@import url("fonts/eb-garamond.css");
+
+:root {
+    --bg: #f6f2e9;
+    --fg: #222621;
+    --muted: #656b62;
+    --rule: #d9d1c1;
+    --link: #354230;
+    --link-visited: #5a6655;
+    --accent: #a6833c;
+    --surface: #ede7d9;
+
+    --font-body: "EB Garamond", Garamond, "Palatino Linotype", Georgia, serif;
+    --font-head: "EB Garamond", Garamond, "Palatino Linotype", Georgia, serif;
+    --font-code: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --bg: #161a16;
+        --fg: #e6e1d6;
+        --muted: #989f94;
+        --rule: #2e362d;
+        --link: #9cb891;
+        --link-visited: #7c9174;
+        --accent: #c9a85c;
+        --surface: #1f251f;
+        color-scheme: dark;
+    }
+}
+
+:root[data-theme="dark"] {
+    --bg: #161a16;
+    --fg: #e6e1d6;
+    --muted: #989f94;
+    --rule: #2e362d;
+    --link: #9cb891;
+    --link-visited: #7c9174;
+    --accent: #c9a85c;
+    --surface: #1f251f;
+    color-scheme: dark;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 20px;
+    line-height: 1.68;
+    -webkit-font-smoothing: antialiased;
+}
+
+.page {
+    max-width: 38rem;
+    margin: 0 auto;
+    padding: 3rem 22px 5.5rem;
+}
+
+/* Headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-head);
+    font-weight: 600;
+    color: var(--link);
+    line-height: 1.28;
+    clear: both;
+}
+
+h1 {
+    font-size: 2.35rem;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    margin: 0 0 1.75rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--accent);
+}
+
+/* Blog day headers — quiet archival date line */
+h2 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    font-variant: small-caps;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin: 3rem 0 0.85rem;
+    display: flex;
+    align-items: center;
+}
+
+h2::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+    margin-left: 0.85rem;
+}
+
+/* Blog post titles */
+h3 {
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--fg);
+    margin: 1.85rem 0 0.7rem;
+}
+
+h4 {
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--fg);
+    margin: 1.5rem 0 0.5rem;
+}
+
+p {
+    margin: 0 0 1.3rem;
+}
+
+/* Links */
+.divPage a {
+    color: var(--link);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+}
+
+.divPage a:visited {
+    color: var(--link-visited);
+}
+
+.divPage a:hover {
+    text-decoration-color: var(--link);
+    text-decoration-thickness: 2px;
+}
+
+.divPage h1 a,
+.divPage h2 a,
+.divPage h3 a,
+.divPage h4 a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.divPage h1 a:hover,
+.divPage h2 a:hover,
+.divPage h3 a:hover,
+.divPage h4 a:hover {
+    color: var(--accent);
+}
+
+.divPage a[title="Direct link to this item."] {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.75em;
+    padding-left: 0.3em;
+    opacity: 0.75;
+}
+
+.divPage a[title="Direct link to this item."]:hover {
+    color: var(--accent);
+    opacity: 1;
+}
+
+/* Images — Softly matted archival plates (scoped to .divPage) */
+
+/* Captioned standalone images: BonBon renders these as .divInlineImage > center > img.imgInline */
+.divPage .divInlineImage {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: 2.25rem auto;
+    padding: 10px 10px 14px 10px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    font-size: 0.85rem;
+    font-style: italic;
+    line-height: 1.45;
+    text-align: center;
+    color: var(--muted);
+    clear: both;
+}
+
+.divPage .divInlineImage center {
+    margin: 0;
+}
+
+/* Uncaptioned standalone or linked images */
+.divPage img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 2.25rem auto;
+    padding: 8px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    box-sizing: border-box;
+}
+
+/* Prevent double-matting when img is inside BonBon's .divInlineImage */
+.divPage .divInlineImage .imgInline {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto 0.65rem;
+    padding: 0;
+    background: transparent;
+    border: 0;
+}
+
+/* Lead / right-margin floated images (BonBon adds .imgRightMargin) */
+.divPage img.imgRightMargin,
+.divPage p > img:first-child:not(:only-child) {
+    float: right;
+    max-width: 38%;
+    margin: 0.3rem 0 1rem 1.5rem;
+    padding: 6px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+}
+
+.divPage a:has(> img) {
+    text-decoration: none;
+}
+
+/* Quotes */
+blockquote {
+    margin: 2rem 0 2rem 0.5rem;
+    padding: 0.2rem 0 0.2rem 1.4rem;
+    border-left: 2px solid var(--accent);
+    color: var(--muted);
+    font-style: italic;
+    clear: both;
+}
+
+blockquote p:last-child {
+    margin-bottom: 0;
+}
+
+/* Lists */
+ul,
+ol {
+    margin: 0 0 1.35rem;
+    padding-left: 1.5rem;
+}
+
+li {
+    margin-bottom: 0.45rem;
+}
+
+li > p {
+    margin-bottom: 0.5rem;
+}
+
+/* Code */
+code {
+    font-family: var(--font-code);
+    font-size: 0.84em;
+    background: var(--surface);
+    padding: 0.12em 0.38em;
+    border-radius: 2px;
+}
+
+pre {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    padding: 1rem 1.2rem;
+    overflow-x: auto;
+    margin: 1.75rem 0;
+    line-height: 1.55;
+    clear: both;
+}
+
+pre code {
+    background: none;
+    padding: 0;
+    font-size: 0.83em;
+}
+
+/* Double-Hairline Archival Rule */
+hr {
+    border: 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--accent);
+    height: 4px;
+    width: 6rem;
+    margin: 2.75rem auto;
+    clear: both;
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 2rem 0;
+    font-size: 0.92rem;
+    clear: both;
+}
+
+th,
+td {
+    padding: 0.6rem 0.7rem;
+    border-bottom: 1px solid var(--rule);
+    text-align: left;
+}
+
+th {
+    color: var(--link);
+    font-weight: 600;
+    border-top: 1px solid var(--accent);
+    border-bottom: 2px solid var(--accent);
+}
+
+@media (max-width: 600px) {
+    .page {
+        padding: 2rem 18px 4rem;
+    }
+
+    .divPage img.imgRightMargin,
+    .divPage p > img:first-child:not(:only-child) {
+        float: none;
+        display: block;
+        max-width: 90%;
+        margin: 1.5rem auto;
+    }
+}
